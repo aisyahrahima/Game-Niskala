@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Video;
 
 public class MenuPopupController : MonoBehaviour
 {
@@ -6,6 +7,15 @@ public class MenuPopupController : MonoBehaviour
     [SerializeField] private GameObject menuPopup;
     [SerializeField] private GameObject settingsPopup;
     [SerializeField] private GameObject exitConfirmPopup;
+
+    [Header("Video Player")]
+    [SerializeField] private VideoPlayer gledekOverlay;
+    [SerializeField] private VideoPlayer hujanOverlay;
+
+    private bool previousPauseState = false;
+
+    private bool gledekWasPlaying = false;
+    private bool hujanWasPlaying = false;
 
     private void Awake()
     {
@@ -90,6 +100,9 @@ public class MenuPopupController : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
 
+        // Hentikan video.
+        StopVideos();
+
         // Hentikan ambience misterius.
         if (AmbienceManager.Instance != null)
         {
@@ -159,10 +172,86 @@ public class MenuPopupController : MonoBehaviour
         // Hentikan atau jalankan kembali seluruh audio.
         AudioListener.pause = isPopupOpen;
 
+        // Pause atau resume video hanya ketika
+        // status pause benar-benar berubah.
+        if (isPopupOpen != previousPauseState)
+        {
+            if (isPopupOpen)
+            {
+                PauseVideos();
+            }
+            else
+            {
+                ResumeVideos();
+            }
+
+            previousPauseState = isPopupOpen;
+        }
+
         Debug.Log(
             isPopupOpen
-                ? "GAMEPLAY DAN AUDIO PAUSED"
-                : "GAMEPLAY DAN AUDIO RESUMED"
+                ? "GAMEPLAY, AUDIO, DAN VIDEO PAUSED"
+                : "GAMEPLAY, AUDIO, DAN VIDEO RESUMED"
         );
+    }
+
+    private void PauseVideos()
+    {
+        // Pause GledekOverlay.
+        if (gledekOverlay != null)
+        {
+            gledekWasPlaying = gledekOverlay.isPlaying;
+
+            if (gledekWasPlaying)
+            {
+                gledekOverlay.Pause();
+            }
+        }
+
+        // Pause HujanOverlay.
+        if (hujanOverlay != null)
+        {
+            hujanWasPlaying = hujanOverlay.isPlaying;
+
+            if (hujanWasPlaying)
+            {
+                hujanOverlay.Pause();
+            }
+        }
+    }
+
+    private void ResumeVideos()
+    {
+        // Resume GledekOverlay jika sebelumnya sedang berjalan.
+        if (gledekOverlay != null && gledekWasPlaying)
+        {
+            gledekOverlay.Play();
+        }
+
+        // Resume HujanOverlay jika sebelumnya sedang berjalan.
+        if (hujanOverlay != null && hujanWasPlaying)
+        {
+            hujanOverlay.Play();
+        }
+
+        // Reset status.
+        gledekWasPlaying = false;
+        hujanWasPlaying = false;
+    }
+
+    private void StopVideos()
+    {
+        if (gledekOverlay != null)
+        {
+            gledekOverlay.Stop();
+        }
+
+        if (hujanOverlay != null)
+        {
+            hujanOverlay.Stop();
+        }
+
+        gledekWasPlaying = false;
+        hujanWasPlaying = false;
     }
 }
