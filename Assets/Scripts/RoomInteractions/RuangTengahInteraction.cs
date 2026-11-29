@@ -43,6 +43,9 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker
     [Header("Pengaturan Event")]
     [SerializeField] private float eventDelay = 1f;
 
+    [Header("Notifikasi Artefak")]
+    [SerializeField] private ArtifactNotificationController artifactNotification;
+
     private bool interactionBusy;
     private bool zoomOpen;
 
@@ -270,6 +273,14 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker
     {
         NiskalaProgress.tepakSirihPuzzleCompleted = true;
         NiskalaProgress.tepakSirihCollected = true;
+
+        // Tampilkan notifikasi artefak berhasil diperoleh.
+        if (artifactNotification != null)
+        {
+            artifactNotification.ShowNotification(
+                "Artefak Ditemukan"
+            );
+        }
 
         // Putar suara saat Tepak Sirih berhasil diambil.
         if (tepakSirihAudioSource != null && tepakSirihPickupSound != null)

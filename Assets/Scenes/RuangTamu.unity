@@ -369,11 +369,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 891625040019670449, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 664.985
+      value: 668
       objectReference: {fileID: 0}
     - target: {fileID: 891625040019670449, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 715.74
+      value: 448
       objectReference: {fileID: 0}
     - target: {fileID: 891625040019670449, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -405,11 +405,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 891625040019670449, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -88
+      value: -59
       objectReference: {fileID: 0}
     - target: {fileID: 891625040019670449, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 13
+      value: 26.1
       objectReference: {fileID: 0}
     - target: {fileID: 891625040019670449, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -422,6 +422,18 @@ PrefabInstance:
     - target: {fileID: 891625040019670449, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3545483847790774815, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 365
+      objectReference: {fileID: 0}
+    - target: {fileID: 3545483847790774815, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 69
+      objectReference: {fileID: 0}
+    - target: {fileID: 3545483847790774815, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -290
       objectReference: {fileID: 0}
     - target: {fileID: 8856581542810980643, guid: 5b37d9ebf95f2f64ca083509d9d88a1d, type: 3}
       propertyPath: m_Name

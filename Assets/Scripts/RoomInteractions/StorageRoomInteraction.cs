@@ -61,6 +61,9 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
     [Header("Artifact Zoom")]
     [SerializeField] private ArtifactZoomController artifactZoomController;
 
+    [Header("Notifikasi Artefak")]
+    [SerializeField] private ArtifactNotificationController artifactNotification;
+
     private bool eventRunning;
     private string currentEvent = "";
     private int gentongClickCount;
@@ -782,6 +785,14 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
 
         // Simpan status pengambilan Bakul.
         NiskalaProgress.bakulCollected = true;
+
+        // Tampilkan notifikasi artefak berhasil diperoleh.
+        if (artifactNotification != null)
+        {
+            artifactNotification.ShowNotification(
+                "Artefak Ditemukan"
+            );
+        }
 
         if (inventoryUIController != null)
             inventoryUIController.RefreshInventory();

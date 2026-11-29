@@ -63,6 +63,9 @@ public class BedroomLockerController : MonoBehaviour
     [Header("Mayang Hide Spot")]
     [SerializeField] private MayangHideSpot mayangHideSpot;
 
+    [Header("Notifikasi Artefak")]
+    [SerializeField] private ArtifactNotificationController artifactNotification;
+
     private readonly int[] correctCode = { 7, 3, 1, 8 };
 
     private int[] currentCode = { 1, 1, 1, 1 };
@@ -548,6 +551,14 @@ public class BedroomLockerController : MonoBehaviour
 
         catatanCollected = true;
         NiskalaProgress.catatanCikSimaCollected = true;
+
+        // Tampilkan notifikasi artefak berhasil diperoleh.
+        if (artifactNotification != null)
+        {
+            artifactNotification.ShowNotification(
+                "Artefak Ditemukan"
+            );
+        }
 
         if (inventoryUIController != null)
             inventoryUIController.RefreshInventory();

@@ -14,6 +14,11 @@ public class EndingSceneController : MonoBehaviour
 
     [SerializeField] private float characterDelay = 0.04f;
 
+    [Header("Image Selesai")]
+    [SerializeField] private GameObject selesaiImage;
+    [SerializeField] private CanvasGroup selesaiCanvasGroup;
+    [SerializeField] private float selesaiFadeDuration = 1f;
+
     [Header("Tombol Main Menu")]
     [SerializeField] private Button mainMenuButton;
 
@@ -23,6 +28,17 @@ public class EndingSceneController : MonoBehaviour
     {
         if (endingText != null)
             endingText.text = "";
+
+        // Persiapan Image Selesai.
+        if (selesaiImage != null)
+        {
+            selesaiImage.SetActive(false);
+        }
+
+        if (selesaiCanvasGroup != null)
+        {
+            selesaiCanvasGroup.alpha = 0f;
+        }
 
         if (mainMenuButton != null)
         {
@@ -49,6 +65,7 @@ public class EndingSceneController : MonoBehaviour
         narrationFinished = false;
         endingText.text = "";
 
+        // Menampilkan narasi Ending dengan efek typewriter.
         foreach (char character in endingNarration)
         {
             endingText.text += character;
@@ -58,11 +75,62 @@ public class EndingSceneController : MonoBehaviour
             );
         }
 
-        narrationFinished = true;
+        Debug.Log("Narasi Ending selesai.");
 
+        // Menampilkan Image Selesai setelah narasi selesai.
+        if (selesaiImage != null &&
+            selesaiCanvasGroup != null)
+        {
+            selesaiImage.SetActive(true);
+            selesaiCanvasGroup.alpha = 0f;
+
+            // Menjalankan fade-in Image Selesai.
+            yield return StartCoroutine(
+                FadeSelesaiImage()
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "Referensi Selesai Image atau CanvasGroup belum lengkap."
+            );
+        }
+
+        // Tombol MainMenu baru aktif setelah fade-in selesai.
         mainMenuButton.gameObject.SetActive(true);
 
-        Debug.Log("Narasi Ending selesai.");
+        narrationFinished = true;
+
+        Debug.Log("Image Selesai ditampilkan. MainMenuButton aktif.");
+    }
+
+    private IEnumerator FadeSelesaiImage()
+    {
+        float duration = Mathf.Max(
+            0.01f,
+            selesaiFadeDuration
+        );
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            float progress = Mathf.Clamp01(
+                elapsed / duration
+            );
+
+            selesaiCanvasGroup.alpha = Mathf.Lerp(
+                0f,
+                1f,
+                progress
+            );
+
+            yield return null;
+        }
+
+        selesaiCanvasGroup.alpha = 1f;
     }
 
     private void BackToMainMenu()
