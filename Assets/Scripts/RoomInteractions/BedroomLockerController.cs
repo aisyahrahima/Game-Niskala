@@ -485,6 +485,9 @@ public class BedroomLockerController : MonoBehaviour
         // Tampilkan zoom lemari yang sudah terbuka.
         OpenLemariZoom();
 
+        // Reset status proses membuka locker.
+        unlockingInProgress = false;
+
         Debug.Log("Locker berhasil dibuka!");
     }
 

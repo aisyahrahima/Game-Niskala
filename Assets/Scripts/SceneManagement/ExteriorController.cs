@@ -10,6 +10,7 @@ public class ExteriorController : MonoBehaviour
 
     [Header("Tombol Masuk Bangunan")]
     [SerializeField] private Button enterButton;
+    [SerializeField] private GameObject pintuOpened;
 
     [Header("Pengaturan Scene")]
     [SerializeField] private string nextSceneName = "RuangTamu";
@@ -35,6 +36,11 @@ public class ExteriorController : MonoBehaviour
         {
             enterButton.gameObject.SetActive(false);
             enterButton.onClick.AddListener(EnterBuilding);
+        }
+
+        if (pintuOpened != null)
+        {
+            pintuOpened.SetActive(false);
         }
     }
 
@@ -99,7 +105,7 @@ public class ExteriorController : MonoBehaviour
             "Katanya tempat ini sudah lama kosong.",
             "Tapi masih banyak cerita aneh yang beredar tentang tempat ini.",
             "Kalau memang ada sesuatu di dalam, aku harus tahu apa itu.",
-            "Dan..Sepertinya sebentar lagi hujan. Aku harus cepat-cepat masuk."
+            "Hujannya juga semakin deras. Aku harus cepat-cepat masuk."
         );
 
         if (!started)
@@ -124,12 +130,24 @@ public class ExteriorController : MonoBehaviour
         Debug.Log("Dialog Exterior selesai. EnterButton ditampilkan.");
     }
 
-        public void EnterBuilding()
+    public void EnterBuilding()
     {
         if (!dialogueFinished || isTransitioning)
             return;
 
         isTransitioning = true;
+
+        // Nonaktifkan EnterButton.
+        if (enterButton != null)
+        {
+            enterButton.gameObject.SetActive(false);
+        }
+
+        // Tampilkan pintu yang terbuka.
+        if (pintuOpened != null)
+        {
+            pintuOpened.SetActive(true);
+        }
 
         StartCoroutine(EnterBuildingSequence());
     }

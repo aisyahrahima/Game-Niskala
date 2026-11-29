@@ -26,6 +26,9 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
     [Header("Arrow Back")]
     [SerializeField] private GameObject arrowBack;
 
+    [Header("Pintu Ruang Tamu")]
+    [SerializeField] private GameObject pintuDikunci;
+
     [Header("Artifact Zoom")]
     [SerializeField] private ArtifactZoomController artifactZoomController;
 
@@ -105,6 +108,13 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
         senjataClickedOnce =
             NiskalaProgress.senjataClickedOnce;
 
+        // Pintu_Dikunci hanya aktif saat pertama kali
+        // pemain memasuki RuangTamu.
+        SetActiveSafe(
+            pintuDikunci,
+            !NiskalaProgress.ruangTamuOpeningDialogueShown
+        );
+
         // Periksa apakah dialog pembuka sudah pernah ditampilkan.
         if (!NiskalaProgress.ruangTamuOpeningDialogueShown)
         {
@@ -149,7 +159,9 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
         // Jeda 1.5 detik sebelum dialog pembuka.
         yield return new WaitForSeconds(1.5f);
 
-       
+        // Nonaktifkan Pintu_Dikunci sesaat sebelum dialog dimulai.
+        SetActiveSafe(pintuDikunci, false);
+
         if (dialogueSystem != null)
         {
             bool started = dialogueSystem.StartDialogue(
