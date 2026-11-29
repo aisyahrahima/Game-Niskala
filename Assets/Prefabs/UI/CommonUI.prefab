@@ -2310,6 +2310,7 @@ GameObject:
   - component: {fileID: 6555288141578670820}
   - component: {fileID: 2037468812090635003}
   - component: {fileID: 7137163874191037837}
+  - component: {fileID: 3831459116443895351}
   m_Layer: 5
   m_Name: SettingsPopup
   m_TagString: Untagged
@@ -2378,6 +2379,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3831459116443895351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2944366968003076269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f328d0d9f04dfe542a939cbda0d993e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CommonSettingsController
+  volumeSlider: {fileID: 2274806187473186442}
+  volumePercentage: {fileID: 5227781906718166254}
+  brightnessSlider: {fileID: 856886361604298567}
+  brightnessPercentage: {fileID: 3194756196825959333}
 --- !u!1 &3416455618536356345
 GameObject:
   m_ObjectHideFlags: 0

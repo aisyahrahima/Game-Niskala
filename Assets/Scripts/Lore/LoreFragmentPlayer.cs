@@ -54,11 +54,42 @@ public class LoreFragmentPlayer : MonoBehaviour
             "Video LoreFragment siap diputar."
         );
 
+        // Terapkan pengaturan volume dari MainMenu.
+        ApplyVideoVolume(source);
+
         if (playbackCoroutine != null)
             StopCoroutine(playbackCoroutine);
 
         playbackCoroutine = StartCoroutine(
             StartVideoSequence()
+        );
+    }
+
+    private void ApplyVideoVolume(VideoPlayer source)
+    {
+        // Ambil pengaturan volume dari MainMenu.
+        float savedVolume = PlayerPrefs.GetFloat(
+            "GameVolume",
+            100f
+        );
+
+        // Ubah nilai 0-100 menjadi 0-1.
+        float videoVolume = savedVolume / 100f;
+
+        // Terapkan volume pada seluruh audio track video.
+        for (ushort track = 0;
+             track < source.audioTrackCount;
+             track++)
+        {
+            source.SetDirectAudioVolume(
+                track,
+                videoVolume
+            );
+        }
+
+        Debug.Log(
+            "Volume LoreFragment diterapkan: " +
+            savedVolume + "%"
         );
     }
 

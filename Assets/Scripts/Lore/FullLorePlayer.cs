@@ -10,11 +10,11 @@ public class FullLorePlayer : MonoBehaviour
     [Header("Video Fade")]
     [SerializeField] private CanvasGroup videoCanvasGroup;
     [SerializeField] private float fadeInDuration = 1.5f;
-    [SerializeField] private float fadeOutDuration = 1.5f;
+    [SerializeField] private float fadeOutDuration = 0f;
 
     [Header("Black Screen Delay")]
     [SerializeField] private float initialBlackDuration = 1f;
-    [SerializeField] private float finalBlackDuration = 1f;
+    [SerializeField] private float finalBlackDuration = 0f;
 
     private bool hasReturned;
     private bool isTransitioning;
@@ -65,11 +65,42 @@ public class FullLorePlayer : MonoBehaviour
             "Video FullLore siap diputar."
         );
 
+        // Terapkan pengaturan volume dari MainMenu.
+        ApplyVideoVolume(source);
+
         if (transitionCoroutine != null)
             StopCoroutine(transitionCoroutine);
 
         transitionCoroutine = StartCoroutine(
             StartVideoSequence()
+        );
+    }
+
+    private void ApplyVideoVolume(VideoPlayer source)
+    {
+        // Ambil pengaturan volume dari MainMenu.
+        float savedVolume = PlayerPrefs.GetFloat(
+            "GameVolume",
+            100f
+        );
+
+        // Ubah nilai 0-100 menjadi 0-1.
+        float videoVolume = savedVolume / 100f;
+
+        // Terapkan volume pada seluruh audio track video.
+        for (ushort track = 0;
+             track < source.audioTrackCount;
+             track++)
+        {
+            source.SetDirectAudioVolume(
+                track,
+                videoVolume
+            );
+        }
+
+        Debug.Log(
+            "Volume FullLore diterapkan: " +
+            savedVolume + "%"
         );
     }
 

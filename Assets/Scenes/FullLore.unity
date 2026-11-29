@@ -152,9 +152,9 @@ MonoBehaviour:
   videoPlayer: {fileID: 139352401}
   videoCanvasGroup: {fileID: 1120464329}
   fadeInDuration: 1.5
-  fadeOutDuration: 1.5
+  fadeOutDuration: 0
   initialBlackDuration: 1
-  finalBlackDuration: 1
+  finalBlackDuration: 0
 --- !u!328 &139352401
 VideoPlayer:
   m_ObjectHideFlags: 0

@@ -64,8 +64,12 @@ public class TertangkapOverlayPersistence : MonoBehaviour
         if (tertangkapCanvasGroup != null)
         {
             tertangkapCanvasGroup.alpha = 0f;
+
+            // Tertangkap_Screen tidak dapat menerima interaksi.
             tertangkapCanvasGroup.interactable = false;
-            tertangkapCanvasGroup.blocksRaycasts = false;
+
+            // Blokir klik UI yang berada di belakang layar.
+            tertangkapCanvasGroup.blocksRaycasts = true;
         }
 
         yield return StartCoroutine(
@@ -106,6 +110,13 @@ public class TertangkapOverlayPersistence : MonoBehaviour
 
         if (tertangkapScreen != null)
             tertangkapScreen.SetActive(false);
+
+        // Kembalikan pengaturan raycast.
+        if (tertangkapCanvasGroup != null)
+        {
+            tertangkapCanvasGroup.interactable = false;
+            tertangkapCanvasGroup.blocksRaycasts = false;
+        }
 
         fadeCoroutine = null;
     }

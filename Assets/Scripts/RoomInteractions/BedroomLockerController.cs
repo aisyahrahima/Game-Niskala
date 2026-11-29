@@ -197,20 +197,24 @@ public class BedroomLockerController : MonoBehaviour
         if (unlockingInProgress)
             return;
 
-        // Jika catatan sudah diambil, lemari tidak bisa dibuka lagi.
+        // Jika catatan sudah diambil,
+        // lemari tidak perlu dibuka kembali.
         if (catatanCollected)
             return;
 
-        // Jangan membuka lemari jika interaksi objek lain sedang berjalan.
-        if (specialInteractions != null &&
-            specialInteractions.IsInteractionBlocked())
-            return;
-
+        // Jika locker sudah berhasil dibuka,
+        // zoom dapat dibuka kembali.
         if (lockerUnlocked)
         {
             OpenLemariZoom();
             return;
         }
+
+        // Jangan membuka locker jika interaksi
+        // objek lain sedang berjalan.
+        if (specialInteractions != null &&
+            specialInteractions.IsInteractionBlocked())
+            return;
 
         if (lockerOpen)
             return;
@@ -490,29 +494,39 @@ public class BedroomLockerController : MonoBehaviour
 
     private void OpenLemariZoom()
     {
+        // Zoom lemari kembali dibuka.
         zoomOpen = true;
 
         BeginLockerInteraction();
 
+        // Pastikan panel puzzle tertutup.
         if (lockerPanel != null)
             lockerPanel.SetActive(false);
 
+        // Sembunyikan tampilan lemari di room.
         if (lemariClosed != null)
             lemariClosed.SetActive(false);
 
         if (lemariOpened != null)
             lemariOpened.SetActive(false);
 
+        // Tampilkan kembali zoom lemari.
         if (lemariZoom != null)
             lemariZoom.SetActive(true);
 
+        // Tampilkan kembali Catatan Cik Sima
+        // selama catatan belum diambil.
         if (catatanCikSima != null)
-            catatanCikSima.SetActive(true);
+            catatanCikSima.SetActive(!catatanCollected);
 
+        // Aktifkan dimmer.
         if (lockerDimmer != null)
             lockerDimmer.SetActive(true);
 
+        // Aktifkan ArrowBack.
         SetArrowBack(true);
+
+        // Nonaktifkan tombol view selama zoom.
         SetViewButtons(false);
     }
 

@@ -79,24 +79,33 @@ public class MainMenuManager : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+
     private void SetBrightness(float value)
     {
-        if (brightnessOverlay != null)
+        // Terapkan kecerahan ke sistem global.
+        if (GlobalBrightnessController.Instance != null)
         {
-            Color color = brightnessOverlay.color;
-
-            // Transparansi hitam maksimal hanya 50%.
-            color.a = (1f - (value / 100f)) * 0.8f;
-
-            brightnessOverlay.color = color;
+            GlobalBrightnessController.Instance.ApplyBrightness(value);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "GlobalBrightnessController belum ditemukan."
+            );
         }
 
+        // Perbarui persentase pada UI MainMenu.
         if (brightnessPercentage != null)
-            brightnessPercentage.text = Mathf.RoundToInt(value) + "%";
+        {
+            brightnessPercentage.text =
+                Mathf.RoundToInt(value) + "%";
+        }
 
+        // Simpan nilai kecerahan.
         PlayerPrefs.SetFloat("GameBrightness", value);
         PlayerPrefs.Save();
     }
+
 
     public void StartGame()
     {
