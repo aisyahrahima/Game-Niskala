@@ -27,6 +27,15 @@ public class ExteriorController : MonoBehaviour
     [SerializeField] private AudioSource interactionSource;
     [SerializeField] private AudioClip doorOpenSound;
 
+    [Header("UI Objektif")]
+    [SerializeField] private GameObject objektifMasuk;
+    [SerializeField] private TMPro.TMP_Text teksObjektif;
+    [SerializeField] private CanvasGroup objektifCanvasGroup;
+
+    [Header("Animasi Objektif")]
+    [SerializeField] private float objektifTotalDuration = 2f;
+    [SerializeField] private float objektifFadeDuration = 0.3f;
+
     private bool dialogueFinished;
     private bool isTransitioning;
 
@@ -124,10 +133,105 @@ public class ExteriorController : MonoBehaviour
 
         dialogueFinished = true;
 
+        // Tampilkan objektif setelah dialog Exterior selesai.
+        ShowObjektif("MASUK KE DALAM BANGUNAN");
+
         // Tampilkan tombol masuk setelah dialog selesai.
         enterButton.gameObject.SetActive(true);
 
         Debug.Log("Dialog Exterior selesai. EnterButton ditampilkan.");
+    }
+
+    private void ShowObjektif(string message)
+    {
+        if (objektifMasuk == null ||
+            teksObjektif == null ||
+            objektifCanvasGroup == null)
+        {
+            Debug.LogWarning(
+                "Referensi UI Objektif Exterior belum lengkap."
+            );
+
+            return;
+        }
+
+        // Mengatur teks objektif.
+        teksObjektif.text = message;
+
+        // Memastikan panel aktif.
+        objektifMasuk.SetActive(true);
+
+        // Memulai dari transparan.
+        objektifCanvasGroup.alpha = 0f;
+
+        // Memulai animasi objektif.
+        StartCoroutine(ObjektifFadeSequence());
+    }
+
+    private IEnumerator ObjektifFadeSequence()
+    {
+        float fadeDuration = Mathf.Clamp(
+            objektifFadeDuration,
+            0f,
+            objektifTotalDuration / 2f
+        );
+
+        float visibleDuration =
+            objektifTotalDuration - (fadeDuration * 2f);
+
+        // Fade In.
+        yield return StartCoroutine(
+            FadeObjektif(0f, 1f, fadeDuration)
+        );
+
+        // Tampil penuh.
+        yield return new WaitForSeconds(
+            visibleDuration
+        );
+
+        // Fade Out.
+        yield return StartCoroutine(
+            FadeObjektif(1f, 0f, fadeDuration)
+        );
+
+        // Nonaktifkan panel setelah animasi selesai.
+        objektifMasuk.SetActive(false);
+
+        objektifCanvasGroup.alpha = 0f;
+    }
+
+    private IEnumerator FadeObjektif(
+    float startAlpha,
+    float targetAlpha,
+    float duration
+)
+    {
+        if (duration <= 0f)
+        {
+            objektifCanvasGroup.alpha = targetAlpha;
+            yield break;
+        }
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(
+                elapsed / duration
+            );
+
+            objektifCanvasGroup.alpha = Mathf.Lerp(
+                startAlpha,
+                targetAlpha,
+                progress
+            );
+
+            yield return null;
+        }
+
+        objektifCanvasGroup.alpha = targetAlpha;
     }
 
     public void EnterBuilding()

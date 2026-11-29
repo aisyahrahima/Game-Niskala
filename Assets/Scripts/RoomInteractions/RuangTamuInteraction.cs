@@ -26,6 +26,15 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
     [Header("Arrow Back")]
     [SerializeField] private GameObject arrowBack;
 
+    [Header("UI Objektif")]
+    [SerializeField] private GameObject objektifEksplorasi;
+    [SerializeField] private TMPro.TMP_Text teksObjektif;
+    [SerializeField] private CanvasGroup objektifCanvasGroup;
+
+    [Header("Animasi Objektif")]
+    [SerializeField] private float objektifTotalDuration = 2f;
+    [SerializeField] private float objektifFadeDuration = 0.3f;
+
     [Header("Pintu Ruang Tamu")]
     [SerializeField] private GameObject pintuDikunci;
 
@@ -83,6 +92,11 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
         SetActiveSafe(sisirRambutZoom, false);
         SetActiveSafe(sisirDimmer, false);
         SetActiveSafe(jumpscare, false);
+
+        SetActiveSafe(objektifEksplorasi, false);
+
+        if (objektifCanvasGroup != null)
+            objektifCanvasGroup.alpha = 0f;
 
         SetArrowBack(false);
 
@@ -181,10 +195,106 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
             Debug.LogError("DialogueSystem belum dihubungkan.");
         }
 
+        // Menampilkan objektif setelah dialog opening selesai.
+        if (objektifEksplorasi != null &&
+            teksObjektif != null &&
+            objektifCanvasGroup != null)
+        {
+            yield return StartCoroutine(
+                ObjektifSequence()
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "Referensi UI Objektif RuangTamu belum lengkap."
+            );
+        }
+
+        // Membuka kembali interaksi setelah objektif selesai.
         interactionBusy = false;
         EndInteraction();
 
         Debug.Log("Dialog pembuka RuangTamu selesai.");
+    }
+
+    // =========================================
+    // OBJEKTIF RUANG TAMU
+    // =========================================
+
+    private IEnumerator ObjektifSequence()
+    {
+        // Mengatur teks objektif.
+        teksObjektif.text = "EKSPLORASI BANGUNAN";
+
+        // Aktifkan panel objektif.
+        objektifEksplorasi.SetActive(true);
+
+        // Mulai dari transparan.
+        objektifCanvasGroup.alpha = 0f;
+
+        float fadeDuration = Mathf.Clamp(
+            objektifFadeDuration,
+            0f,
+            objektifTotalDuration / 2f
+        );
+
+        float visibleDuration =
+            objektifTotalDuration - (fadeDuration * 2f);
+
+        // Fade In.
+        yield return StartCoroutine(
+            FadeObjektif(0f, 1f, fadeDuration)
+        );
+
+        // Tampil penuh.
+        yield return new WaitForSeconds(
+            visibleDuration
+        );
+
+        // Fade Out.
+        yield return StartCoroutine(
+            FadeObjektif(1f, 0f, fadeDuration)
+        );
+
+        // Nonaktifkan panel setelah selesai.
+        objektifEksplorasi.SetActive(false);
+
+        objektifCanvasGroup.alpha = 0f;
+    }
+
+    private IEnumerator FadeObjektif(
+        float startAlpha,
+        float targetAlpha,
+        float duration
+    )
+    {
+        if (duration <= 0f)
+        {
+            objektifCanvasGroup.alpha = targetAlpha;
+            yield break;
+        }
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(
+                elapsed / duration
+            );
+
+            objektifCanvasGroup.alpha = Mathf.Lerp(
+                startAlpha,
+                targetAlpha,
+                progress
+            );
+
+            yield return null;
+        }
+
+        objektifCanvasGroup.alpha = targetAlpha;
     }
 
     // =========================================
