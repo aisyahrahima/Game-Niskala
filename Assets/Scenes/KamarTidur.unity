@@ -5839,6 +5839,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1705692382}
   - component: {fileID: 1705692383}
+  - component: {fileID: 1705692384}
   m_Layer: 0
   m_Name: MeloBGM
   m_TagString: Untagged
@@ -5958,6 +5959,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1705692384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705692381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75419d1ffce531c43bb350a6fe9e0612, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioFadeController
+  audioSource: {fileID: 1705692383}
+  fadeInDuration: 1.5
+  fadeOutDuration: 1.5
 --- !u!1 &1746841968
 GameObject:
   m_ObjectHideFlags: 0
@@ -6683,6 +6699,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afcaf956856d3d640a0e9c43fa3bc935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndingMelancholicBGM
+  audioFadeController: {fileID: 1705692384}
+  fadeOutDestroyDelay: 1.5
 --- !u!4 &1907685826
 Transform:
   m_ObjectHideFlags: 0

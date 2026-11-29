@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Video;
 
@@ -6,7 +7,12 @@ public class LoreFragmentPlayer : MonoBehaviour
     [Header("Video Player")]
     [SerializeField] private VideoPlayer videoPlayer;
 
+    [Header("Fade Transition")]
+    [SerializeField] private LoreFragmentFadeController fadeController;
+
     private bool hasReturned;
+    private Coroutine returnCoroutine;
+    private Coroutine playbackCoroutine;
 
     private void Start()
     {
@@ -14,6 +20,14 @@ public class LoreFragmentPlayer : MonoBehaviour
         {
             Debug.LogError(
                 "VideoPlayer belum dihubungkan."
+            );
+            return;
+        }
+
+        if (fadeController == null)
+        {
+            Debug.LogError(
+                "LoreFragmentFadeController belum dihubungkan."
             );
             return;
         }
@@ -27,9 +41,10 @@ public class LoreFragmentPlayer : MonoBehaviour
         // Daftarkan event jika video gagal diputar.
         videoPlayer.errorReceived += OnVideoError;
 
-        // Siapkan video sebelum mulai diputar.
+        // Daftarkan event ketika video siap.
         videoPlayer.prepareCompleted += OnVideoPrepared;
 
+        // Siapkan video sebelum mulai diputar.
         videoPlayer.Prepare();
     }
 
@@ -39,7 +54,29 @@ public class LoreFragmentPlayer : MonoBehaviour
             "Video LoreFragment siap diputar."
         );
 
-        source.Play();
+        if (playbackCoroutine != null)
+            StopCoroutine(playbackCoroutine);
+
+        playbackCoroutine = StartCoroutine(
+            StartVideoSequence()
+        );
+    }
+
+    private IEnumerator StartVideoSequence()
+    {
+        // Fade-in background dari hitam.
+        yield return StartCoroutine(
+            fadeController.FadeInRoutine()
+        );
+
+        Debug.Log(
+            "Fade-in selesai. Video mulai diputar."
+        );
+
+        // Mulai video setelah fade-in selesai.
+        videoPlayer.Play();
+
+        playbackCoroutine = null;
     }
 
     private void OnVideoFinished(VideoPlayer source)
@@ -49,13 +86,14 @@ public class LoreFragmentPlayer : MonoBehaviour
 
     private void OnVideoError(
         VideoPlayer source,
-        string message)
+        string message
+    )
     {
         Debug.LogError(
             "Terjadi kesalahan saat memutar video: " + message
         );
 
-        // Kembali ke ruangan asal agar pemain tidak terjebak.
+        // Kembali ke ruangan asal jika video gagal.
         ReturnToPreviousRoom();
     }
 
@@ -74,11 +112,29 @@ public class LoreFragmentPlayer : MonoBehaviour
             return;
         }
 
+        returnCoroutine = StartCoroutine(
+            ReturnToPreviousRoomSequence()
+        );
+    }
+
+    private IEnumerator ReturnToPreviousRoomSequence()
+    {
         string targetScene =
             ArtifactLoreFlow.returnSceneName;
 
         Debug.Log(
-            "Video selesai. Kembali ke: " + targetScene
+            "Video selesai. Fade-out dimulai sebelum kembali ke: " +
+            targetScene
+        );
+
+        // Fade-out background layar lore.
+        yield return StartCoroutine(
+            fadeController.FadeOutRoutine()
+        );
+
+        Debug.Log(
+            "Fade-out selesai. Kembali ke: " +
+            targetScene
         );
 
         if (SceneTransitionManager.Instance != null)

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Video;
 
@@ -6,7 +7,18 @@ public class FullLorePlayer : MonoBehaviour
     [Header("Video Player")]
     [SerializeField] private VideoPlayer videoPlayer;
 
+    [Header("Video Fade")]
+    [SerializeField] private CanvasGroup videoCanvasGroup;
+    [SerializeField] private float fadeInDuration = 1.5f;
+    [SerializeField] private float fadeOutDuration = 1.5f;
+
+    [Header("Black Screen Delay")]
+    [SerializeField] private float initialBlackDuration = 1f;
+    [SerializeField] private float finalBlackDuration = 1f;
+
     private bool hasReturned;
+    private bool isTransitioning;
+    private Coroutine transitionCoroutine;
 
     private void Start()
     {
@@ -19,20 +31,76 @@ public class FullLorePlayer : MonoBehaviour
             return;
         }
 
+        if (videoCanvasGroup == null)
+        {
+            Debug.LogError(
+                "CanvasGroup VideoDisplay belum dihubungkan."
+            );
+
+            return;
+        }
+
+        // Video tidak boleh diputar berulang.
         videoPlayer.isLooping = false;
 
+        // Video dimulai dalam keadaan tidak terlihat.
+        videoCanvasGroup.alpha = 0f;
+
+        // Daftarkan event ketika video selesai.
         videoPlayer.loopPointReached += OnVideoFinished;
+
+        // Daftarkan event jika video gagal diputar.
         videoPlayer.errorReceived += OnVideoError;
+
+        // Daftarkan event ketika video siap.
         videoPlayer.prepareCompleted += OnVideoPrepared;
 
+        // Siapkan video sebelum mulai diputar.
         videoPlayer.Prepare();
     }
 
     private void OnVideoPrepared(VideoPlayer source)
     {
-        Debug.Log("Video FullLore siap diputar.");
+        Debug.Log(
+            "Video FullLore siap diputar."
+        );
 
-        source.Play();
+        if (transitionCoroutine != null)
+            StopCoroutine(transitionCoroutine);
+
+        transitionCoroutine = StartCoroutine(
+            StartVideoSequence()
+        );
+    }
+
+    private IEnumerator StartVideoSequence()
+    {
+        // Tunggu layar hitam selama 1 detik.
+        yield return new WaitForSecondsRealtime(
+            initialBlackDuration
+        );
+
+        Debug.Log(
+            "Jeda layar hitam selesai. Video mulai diputar."
+        );
+
+        // Mulai video.
+        videoPlayer.Play();
+
+        // Fade-in video.
+        yield return StartCoroutine(
+            FadeVideo(
+                0f,
+                1f,
+                fadeInDuration
+            )
+        );
+
+        Debug.Log(
+            "Fade-in Video FullLore selesai."
+        );
+
+        transitionCoroutine = null;
     }
 
     private void OnVideoFinished(VideoPlayer source)
@@ -42,10 +110,12 @@ public class FullLorePlayer : MonoBehaviour
 
     private void OnVideoError(
         VideoPlayer source,
-        string message)
+        string message
+    )
     {
         Debug.LogError(
-            "Terjadi kesalahan saat memutar FullLore: " + message
+            "Terjadi kesalahan saat memutar FullLore: " +
+            message
         );
 
         ReturnToLastRoom();
@@ -79,9 +149,48 @@ public class FullLorePlayer : MonoBehaviour
             return;
         }
 
-        Debug.Log(
-            "FullLore selesai. Kembali ke: " + targetScene
+        if (transitionCoroutine != null)
+            StopCoroutine(transitionCoroutine);
+
+        transitionCoroutine = StartCoroutine(
+            ReturnToLastRoomSequence(targetScene)
         );
+    }
+
+    private IEnumerator ReturnToLastRoomSequence(
+        string targetScene
+    )
+    {
+        if (!isTransitioning)
+        {
+            isTransitioning = true;
+
+            Debug.Log(
+                "FullLore selesai. Fade-out video dimulai."
+            );
+
+            // Fade-out video.
+            yield return StartCoroutine(
+                FadeVideo(
+                    videoCanvasGroup.alpha,
+                    0f,
+                    fadeOutDuration
+                )
+            );
+
+            Debug.Log(
+                "Fade-out video selesai."
+            );
+
+            // Tunggu layar hitam selama 1 detik.
+            yield return new WaitForSecondsRealtime(
+                finalBlackDuration
+            );
+
+            Debug.Log(
+                "Jeda layar hitam akhir selesai."
+            );
+        }
 
         // Tandai bahwa pemain baru saja kembali dari FullLore.
         NiskalaProgress.pendingFullLoreIntro = true;
@@ -101,6 +210,34 @@ public class FullLorePlayer : MonoBehaviour
                 "SceneTransitionManager tidak ditemukan."
             );
         }
+    }
+
+    private IEnumerator FadeVideo(
+        float startAlpha,
+        float targetAlpha,
+        float duration
+    )
+    {
+        float elapsed = 0f;
+
+        duration = Mathf.Max(0.01f, duration);
+
+        videoCanvasGroup.alpha = startAlpha;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            videoCanvasGroup.alpha = Mathf.Lerp(
+                startAlpha,
+                targetAlpha,
+                Mathf.Clamp01(elapsed / duration)
+            );
+
+            yield return null;
+        }
+
+        videoCanvasGroup.alpha = targetAlpha;
     }
 
     private void OnDestroy()

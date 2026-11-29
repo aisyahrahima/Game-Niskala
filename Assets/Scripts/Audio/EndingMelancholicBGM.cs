@@ -1,51 +1,107 @@
-
+using System.Collections;
 using UnityEngine;
 
-    public class EndingMelancholicBGM : MonoBehaviour
+public class EndingMelancholicBGM : MonoBehaviour
+{
+    public static EndingMelancholicBGM Instance { get; private set; }
+
+    [Header("Ending Audio")]
+    private AudioSource audioSource;
+
+    [Header("Audio Fade")]
+    [SerializeField] private AudioFadeController audioFadeController;
+    [SerializeField] private float fadeOutDestroyDelay = 1.5f;
+
+    private bool isStopping;
+
+    private void Awake()
     {
-        public static EndingMelancholicBGM Instance { get; private set; }
-
-        private AudioSource audioSource;
-
-        private void Awake()
+        if (Instance != null && Instance != this)
         {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-
-            audioSource = GetComponentInChildren<AudioSource>(true);
-
-            DontDestroyOnLoad(gameObject);
+            Destroy(gameObject);
+            return;
         }
 
-        public void PlayBGM()
+        Instance = this;
+
+        audioSource = GetComponentInChildren<AudioSource>(true);
+
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public void PlayBGM()
+    {
+        Debug.Log("PlayBGM DIPANGGIL!");
+
+        if (audioSource == null)
         {
-            Debug.Log("PlayBGM DIPANGGIL!");
+            Debug.LogError("AudioSource TIDAK DITEMUKAN!");
+            return;
+        }
 
-            if (audioSource == null)
-            {
-                Debug.LogError("AudioSource TIDAK DITEMUKAN!");
-                return;
-            }
+        audioSource.loop = true;
 
+        if (audioFadeController != null)
+        {
+            audioFadeController.FadeIn();
+        }
+        else
+        {
             audioSource.Play();
 
-            Debug.Log("Status BGM: " + audioSource.isPlaying);
+            Debug.LogWarning(
+                "AudioFadeController BGM Ending belum dihubungkan!"
+            );
         }
 
-        public void StopBGM()
-        {
-            Debug.Log("STOP BGM DIPANGGIL!");
+        Debug.Log("Status BGM: " + audioSource.isPlaying);
+    }
 
-            if (audioSource != null)
+    public void StopBGM()
+    {
+        Debug.Log("STOP BGM DIPANGGIL!");
+
+        if (isStopping)
+            return;
+
+        isStopping = true;
+
+        if (audioSource != null)
+        {
+            if (audioFadeController != null &&
+                audioSource.isPlaying)
+            {
+                audioFadeController.FadeOut();
+
+                StartCoroutine(DestroyAfterFade());
+            }
+            else
             {
                 audioSource.Stop();
-            }
 
-            Destroy(gameObject);
+                DestroyEndingBGM();
+            }
+        }
+        else
+        {
+            DestroyEndingBGM();
         }
     }
+
+    private IEnumerator DestroyAfterFade()
+    {
+        yield return new WaitForSecondsRealtime(
+            fadeOutDestroyDelay
+        );
+
+        DestroyEndingBGM();
+    }
+
+    private void DestroyEndingBGM()
+    {
+        if (Instance == this)
+            Instance = null;
+
+        Destroy(gameObject);
+    }
+}

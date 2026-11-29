@@ -150,6 +150,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullLorePlayer
   videoPlayer: {fileID: 139352401}
+  videoCanvasGroup: {fileID: 1120464329}
+  fadeInDuration: 1.5
+  fadeOutDuration: 1.5
+  initialBlackDuration: 1
+  finalBlackDuration: 1
 --- !u!328 &139352401
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -287,6 +292,7 @@ GameObject:
   - component: {fileID: 1120464326}
   - component: {fileID: 1120464328}
   - component: {fileID: 1120464327}
+  - component: {fileID: 1120464329}
   m_Layer: 5
   m_Name: VideoDisplay
   m_TagString: Untagged
@@ -348,6 +354,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1120464325}
   m_CullTransparentMesh: 1
+--- !u!225 &1120464329
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120464325}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1159547430
 GameObject:
   m_ObjectHideFlags: 0

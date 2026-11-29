@@ -873,7 +873,7 @@ CanvasGroup:
   m_Enabled: 1
   m_Alpha: 0
   m_Interactable: 0
-  m_BlocksRaycasts: 0
+  m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
 --- !u!1 &1416244838410286315
 GameObject:
@@ -5395,7 +5395,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TertangkapOverlayPersistence
   tertangkapScreen: {fileID: 1062122149047487695}
   tertangkapCanvasGroup: {fileID: 3055241247625082810}
-  fadeDuration: 0.5
+  fadeInDuration: 1.5
+  fadeOutDuration: 0.5
   delayAfterCheckpointLoaded: 1
 --- !u!1 &8470795965662003355
 GameObject:
