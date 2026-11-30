@@ -107,7 +107,7 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker
         yield return new WaitForSeconds(eventDelay);
 
         yield return StartDialogue(
-            "Patung seorang ratu...?",
+            "Patung seorang ratu...",
             "Siapa dia?"
         );
 

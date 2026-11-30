@@ -252,7 +252,7 @@ public class BedroomSpecialInteractions : MonoBehaviour, IInteractionBlocker
         yield return new WaitForSeconds(mirrorDialogueDelay);
 
         // Dialog setelah cermin pecah.
-        if (StartDialogue("Aku tidak bisa berkata-kata"))
+        if (StartDialogue("Aku tidak bisa berkata-kata."))
         {
             yield return WaitForDialogueToFinish();
         }
@@ -329,7 +329,7 @@ public class BedroomSpecialInteractions : MonoBehaviour, IInteractionBlocker
         SetActiveSafe(mirrorZoom, false);
         SetActiveSafe(mirrorZoomBroken, true);
 
-        if (StartDialogue("Aku tidak bisa berkata-kata"))
+        if (StartDialogue("Aku tidak bisa berkata-kata."))
         {
             yield return WaitForDialogueToFinish();
         }
@@ -394,7 +394,7 @@ public class BedroomSpecialInteractions : MonoBehaviour, IInteractionBlocker
         }
 
         // Mulai dialog setelah suara langkah kaki.
-        if (StartDialogue("Siapa di sana?"))
+        if (StartDialogue("Langkah kaki...Padahal hanya aku sendiri di bangunan ini."))
         {
             // Tunggu sampai dialog benar-benar selesai.
             yield return WaitForDialogueToFinish();

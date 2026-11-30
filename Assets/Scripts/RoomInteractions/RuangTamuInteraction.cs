@@ -183,7 +183,7 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
                 "Hah?",
                 "Kenapa tiba-tiba pintunya langsung terkunci?",
                 "....",
-                "Yah... mau nggak mau aku harus tetap di sini untuk sementara.",
+                "Yah... mau tidak mau aku harus tetap di sini untuk sementara.",
                 "Sekalian berteduh juga."
             );
 
@@ -427,7 +427,7 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
         // Jeda setelah jumpscare sebelum dialog.
         yield return new WaitForSeconds(1f);
 
-        yield return StartDialogue("Apa itu...?");
+        yield return StartDialogue("Astaga!");
 
         interactionBusy = false;
         EndInteraction();

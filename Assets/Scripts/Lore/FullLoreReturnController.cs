@@ -273,7 +273,7 @@ public class FullLoreReturnController : MonoBehaviour
             "Arka",
             "Aku mengembalikan semuanya.",
             "Aku tidak datang untuk mengambil atau merusak apapun.",
-            "Aku hanya ingin tahu apa yang sebenarnya terjadi di tempat ini."
+            "Tapi aku hanya ingin tahu apa yang sebenarnya terjadi di tempat ini."
         );
 
         // =========================================

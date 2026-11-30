@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Video;
+using UnityEngine.InputSystem;
 
 public class MenuPopupController : MonoBehaviour
 {
@@ -24,6 +25,27 @@ public class MenuPopupController : MonoBehaviour
 
         // Pastikan gameplay berjalan saat scene dimulai.
         UpdatePauseState();
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current == null ||
+            !Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            return;
+        }
+
+        // Esc hanya membuka MenuPopup jika
+        // seluruh popup sedang tertutup.
+        bool isPopupOpen =
+            (menuPopup != null && menuPopup.activeSelf) ||
+            (settingsPopup != null && settingsPopup.activeSelf) ||
+            (exitConfirmPopup != null && exitConfirmPopup.activeSelf);
+
+        if (!isPopupOpen)
+        {
+            OpenMenu();
+        }
     }
 
     public void OpenMenu()

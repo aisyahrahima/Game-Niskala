@@ -106,7 +106,7 @@ public class RuangMakanInteraction : MonoBehaviour, IInteractionBlocker
 
         yield return StartDialogue(
             "Delapan orang...",
-            "Jumlahnya sama dengan yang di lukisan..."
+            "Jumlahnya sama dengan yang ada di lukisan..."
         );
 
         interactionBusy = false;
@@ -270,7 +270,7 @@ public class RuangMakanInteraction : MonoBehaviour, IInteractionBlocker
         // Dialog kedua.
         yield return StartDialogue(
             "...?",
-            "Apakah benda ini untuk menyimpan air?"
+            "Sepertinya benda ini digunakan untuk menyimpan air."
         );
 
         interactionBusy = false;

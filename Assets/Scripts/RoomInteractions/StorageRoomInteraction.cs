@@ -167,8 +167,8 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
 
     private readonly string[] catatanDialogue =
     {
-        "hmm...",
-        "Sepertinya ada maksud dari dokumen ini..."
+        "Hmm...",
+        "Seharusnya ada maksud dari dokumen ini..."
     };
 
     private void OnEnable()
@@ -456,8 +456,8 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
             yield break;
 
         StartRoomDialogue(
-            "hmm...",
-            "Sepertinya ada maksud dari dokumen ini..."
+            "Hmm...",
+            "Seharusnya ada maksud dari dokumen ini..."
         );
     }
 
@@ -529,7 +529,7 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
 
                 yield return new WaitForSeconds(2f);
 
-                StartRoomDialogue("Apa itu?");
+                StartRoomDialogue("Hujannya semakin deras...");
                 break;
 
             case 2:
@@ -542,7 +542,7 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
 
                 yield return new WaitForSeconds(1.2f);
 
-                StartRoomDialogue("Siapa...?");
+                StartRoomDialogue("Jangan bilang ada seseorang...");
                 break;
 
             case 3:
@@ -557,7 +557,7 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
 
                 yield return new WaitForSeconds(2f);
 
-                StartRoomDialogue("Tadi... apa itu?");
+                StartRoomDialogue("Sosok bayangan...Apa hanya imajinasiku?");
                 break;
 
             case 4:

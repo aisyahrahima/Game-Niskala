@@ -110,7 +110,7 @@ public class ExteriorController : MonoBehaviour
         bool started = dialogueSystem.StartDialogue(
             "Arka",
             "Jadi... ini bangunannya.",
-            "Dari luar saja sudah kelihatan tua banget.",
+            "Dari luar saja sudah kelihatan sangat tua.",
             "Katanya tempat ini sudah lama kosong.",
             "Tapi masih banyak cerita aneh yang beredar tentang tempat ini.",
             "Kalau memang ada sesuatu di dalam, aku harus tahu apa itu.",

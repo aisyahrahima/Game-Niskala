@@ -165,19 +165,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 46.964
+      value: 1920
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 46.964
+      value: 1080.3562
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 696.66296
+      value: -0.0050659
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.45197296
+      value: 435.9614
       objectReference: {fileID: 0}
     - target: {fileID: 3937530823372930614, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_Pivot.x
@@ -265,15 +265,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4466160204927835640, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1378.048
+      value: 1451.336
+      objectReference: {fileID: 0}
+    - target: {fileID: 4466160204927835640, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 4466160204927835640, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -26
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4466160204927835640, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 5923628276452117991, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.x

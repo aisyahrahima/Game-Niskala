@@ -1582,11 +1582,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 209739851001701040, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_fontSize
-      value: 34
+      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: 209739851001701040, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_fontSizeBase
-      value: 34
+      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: 556761289831165410, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: hujanOverlay
@@ -1638,7 +1638,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 208.4
+      value: 1080.4205
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -1646,7 +1646,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.012512
+      value: 436.02274
       objectReference: {fileID: 0}
     - target: {fileID: 3937530823372930614, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_Pivot.x
@@ -1746,15 +1746,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4466160204927835640, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1378.048
+      value: 1451.336
       objectReference: {fileID: 0}
     - target: {fileID: 4466160204927835640, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -26
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4466160204927835640, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 5314854816578570574, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_IsActive
