@@ -87,52 +87,62 @@ public class CursorManager : MonoBehaviour
             raycastResults
         );
 
-        foreach (RaycastResult result in raycastResults)
+        // Jika tidak ada objek yang terkena raycast.
+        if (raycastResults.Count == 0)
+            return false;
+
+        // Hanya periksa objek yang berada paling atas.
+        RaycastResult topResult = raycastResults[0];
+
+        GameObject hitObject = topResult.gameObject;
+        if (hitObject == null)
+            return false;
+
+        // Pengecualian khusus Dialogue Next Button.
+        // Cursor tetap Pointer saat menyorot tombol dialog.
+        if (hitObject.name == "DialogueNextButton")
+            return false;
+
+        Transform current = hitObject.transform;
+
+        // Periksa objek teratas dan parent-nya.
+        while (current != null)
         {
-            GameObject hitObject = result.gameObject;
+            if (!current.gameObject.activeInHierarchy)
+                return false;
 
-            if (hitObject == null)
-                continue;
+            // Button dan komponen Selectable lainnya.
+            Selectable selectable =
+                current.GetComponent<Selectable>();
 
-            Transform current = hitObject.transform;
-
-            while (current != null)
+            if (selectable != null &&
+                selectable.IsInteractable())
             {
-                if (!current.gameObject.activeInHierarchy)
-                    break;
+                return true;
+            }
 
-                // Button dan komponen Selectable lainnya.
-                Selectable selectable =
-                    current.GetComponent<Selectable>();
+            // Komponen yang menerima klik.
+            MonoBehaviour[] components =
+                current.GetComponents<MonoBehaviour>();
 
-                if (selectable != null &&
-                    selectable.IsInteractable())
+            foreach (MonoBehaviour component in components)
+            {
+                if (component == null ||
+                    !component.isActiveAndEnabled)
+                {
+                    continue;
+                }
+
+                if (component is IPointerClickHandler)
                 {
                     return true;
                 }
-
-                // Komponen yang menerima klik.
-                MonoBehaviour[] components =
-                    current.GetComponents<MonoBehaviour>();
-
-                foreach (MonoBehaviour component in components)
-                {
-                    if (component == null ||
-                        !component.isActiveAndEnabled)
-                    {
-                        continue;
-                    }
-
-                    if (component is IPointerClickHandler)
-                    {
-                        return true;
-                    }
-                }
-
-                current = current.parent;
             }
+
+            current = current.parent;
         }
 
+        // Objek teratas bukan objek interaktif.
         return false;
     }
 
