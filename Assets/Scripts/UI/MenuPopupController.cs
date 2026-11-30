@@ -29,6 +29,14 @@ public class MenuPopupController : MonoBehaviour
 
     private void Update()
     {
+        // Jangan izinkan ESC membuka MenuPopup
+        // ketika Tertangkap_Screen sedang aktif.
+        if (TertangkapOverlayPersistence.Instance != null &&
+            TertangkapOverlayPersistence.Instance.IsTertangkapScreenActive)
+        {
+            return;
+        }
+
         if (Keyboard.current == null ||
             !Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -50,6 +58,14 @@ public class MenuPopupController : MonoBehaviour
 
     public void OpenMenu()
     {
+        // Jangan izinkan MenuPopup dibuka
+        // ketika Tertangkap_Screen sedang aktif.
+        if (TertangkapOverlayPersistence.Instance != null &&
+            TertangkapOverlayPersistence.Instance.IsTertangkapScreenActive)
+        {
+            return;
+        }
+
         CloseAllPopups();
 
         if (menuPopup != null)

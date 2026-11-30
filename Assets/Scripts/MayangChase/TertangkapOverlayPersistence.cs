@@ -18,6 +18,15 @@ public class TertangkapOverlayPersistence : MonoBehaviour
     private bool waitingForCheckpoint;
     private Coroutine fadeCoroutine;
 
+    public bool IsTertangkapScreenActive
+    {
+        get
+        {
+            return tertangkapScreen != null &&
+                   tertangkapScreen.activeInHierarchy;
+        }
+    }
+
     private void Awake()
     {
         // Hindari duplikasi overlay.
