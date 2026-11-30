@@ -1634,19 +1634,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 46.964
+      value: 1920
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 46.964
+      value: 208.4
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 696.663
+      value: -0.0013428
       objectReference: {fileID: 0}
     - target: {fileID: 3870711982060079790, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.451973
+      value: 0.012512
       objectReference: {fileID: 0}
     - target: {fileID: 3937530823372930614, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_Pivot.x

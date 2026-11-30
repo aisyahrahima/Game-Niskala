@@ -6351,6 +6351,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1286908457294603139, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2836268802946177121, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_Color.a
       value: 0.16470589
