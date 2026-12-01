@@ -303,17 +303,17 @@ public class ArtifactZoomController : MonoBehaviour
             case "TepakSirih":
                 lines = new string[]
                 {
-                "Tepak sirih?",
-                "Apa hubungannya dengan orang-orang itu?"
+                "Tadi ada kilas balik seorang lelaki yang terpesona oleh seorang perempuan, lalu ada yang membawa Tepak Sirih.",
+                "Setauku Tepak Sirih menjadi simbol pernikahan dan upacara adat Melayu,"
                 };
                 break;
 
             case "Bakul":
                 lines = new string[]
                 {
-                "Peperangan?",
-                "Kenapa itu bisa terjadi?",
-                "Dan... kenapa benda ini ada di sini?"
+                "Dari visi sekilas tadi, sepertinya terlihat ada peperangan.",
+                "Dan...Kedelapan perempuan ke hutan...dengan bakul bekal?",
+                "Apa yang mereka lakukan di sana?"
                 };
                 break;
 
@@ -321,7 +321,9 @@ public class ArtifactZoomController : MonoBehaviour
                 lines = new string[]
                 {
                 "...",
-                "Wanita itu terlihat sangat sedih..."
+                "Ini bukan catatan biasa...",
+                "Perang terlihat berhenti setelah seseorang membacanya.",
+                "Wanita itu bersedih...Apa yang sebenarnya terjadi?"
                 };
                 break;
         }
