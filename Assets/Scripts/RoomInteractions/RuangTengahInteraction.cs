@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker
+public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker, IRoomNameHoverCondition
 {
     [Header("Dialog")]
     [SerializeField] private DialogueSystem dialogueSystem;
@@ -529,6 +529,11 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker
             return true;
 
         return false;
+    }
+
+    public bool CanShowRoomName()
+    {
+        return !IsInteractionBlocked();
     }
 
     // =========================================

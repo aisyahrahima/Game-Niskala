@@ -2,7 +2,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class RuangMakanInteraction : MonoBehaviour, IInteractionBlocker
+public class RuangMakanInteraction : MonoBehaviour, IInteractionBlocker, IRoomNameHoverCondition
 {
     [Header("Ruang Makan Audio")]
     [SerializeField] private AudioSource alatMakanSource;
@@ -429,6 +429,33 @@ public class RuangMakanInteraction : MonoBehaviour, IInteractionBlocker
             return true;
 
         return false;
+    }
+
+    public bool CanShowArrowBackRoomName()
+    {
+        if (mayangHideSpot != null && mayangHideSpot.IsHiding)
+            return false;
+
+        if (interactionBusy)
+            return false;
+
+        if (artifactZoomController != null &&
+            artifactZoomController.IsArtifactZoomOpen)
+            return false;
+
+        if (zoomOpen)
+            return false;
+
+        if (dialogueSystem != null &&
+            dialogueSystem.IsDialogueActive)
+            return false;
+
+        return true;
+    }
+
+    public bool CanShowRoomName()
+    {
+        return CanShowArrowBackRoomName();
     }
 
     // =========================================

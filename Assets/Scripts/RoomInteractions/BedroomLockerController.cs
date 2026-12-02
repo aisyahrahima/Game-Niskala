@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 
-public class BedroomLockerController : MonoBehaviour
+public class BedroomLockerController : MonoBehaviour, IRoomNameHoverCondition
 {   
     [Header("Lemari di Room")]
     [SerializeField] private GameObject lemariClosed;
@@ -853,5 +853,25 @@ public class BedroomLockerController : MonoBehaviour
                zoomOpen ||
                (catatanCikSimaZoom != null &&
                 catatanCikSimaZoom.activeSelf);
+    }
+
+    public bool CanShowArrowBackRoomName()
+    {
+        if (mayangHideSpot != null && mayangHideSpot.IsHiding)
+            return false;
+
+        if (IsLockerViewOpen())
+            return false;
+
+        if (specialInteractions != null &&
+            specialInteractions.IsInteractionBlocked())
+            return false;
+
+        return true;
+    }
+
+    public bool CanShowRoomName()
+    {
+        return CanShowArrowBackRoomName();
     }
 }

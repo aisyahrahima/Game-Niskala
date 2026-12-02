@@ -2,7 +2,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
+public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker, IRoomNameHoverCondition
 {
     [Header("Gentong Audio")]
     [SerializeField] private AudioSource gentongThunderSource;
@@ -163,6 +163,11 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker
             return true;
 
         return false;
+    }
+
+    public bool CanShowRoomName()
+    {
+        return !IsInteractionBlocked();
     }
 
     private readonly string[] catatanDialogue =
