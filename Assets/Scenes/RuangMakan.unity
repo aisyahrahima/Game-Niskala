@@ -1342,7 +1342,7 @@ MonoBehaviour:
   namaRuanganPrefab: {fileID: 1303571489}
   namaRuanganText: {fileID: 1303571488}
   roomName: Ruang Tengah
-  hoverConditionController: {fileID: 0}
+  hoverConditionController: {fileID: 1606348033}
 --- !u!114 &587888689 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
@@ -4340,7 +4340,7 @@ MonoBehaviour:
   namaRuanganPrefab: {fileID: 311619615}
   namaRuanganText: {fileID: 1178939933}
   roomName: Gudang
-  hoverConditionController: {fileID: 0}
+  hoverConditionController: {fileID: 1606348033}
 --- !u!1 &1710283773
 GameObject:
   m_ObjectHideFlags: 0

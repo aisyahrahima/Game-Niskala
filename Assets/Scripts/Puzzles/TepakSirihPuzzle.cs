@@ -19,15 +19,84 @@ public class TepakSirihPuzzle : MonoBehaviour
 
     private void Start()
     {
+        // Ambil status puzzle yang tersimpan.
         puzzleCompleted = NiskalaProgress.tepakSirihPuzzleCompleted;
 
-        SetPuzzleInteractable(false);
+        // Pulihkan status penempatan objek.
+        RestorePlacedItems();
 
         if (puzzleCompleted)
         {
             gameObject.SetActive(false);
         }
     }
+
+    // =========================================
+    // PEMULIHAN POSISI OBJEK
+    // =========================================
+
+    private void RestorePlacedItems()
+    {
+        daunSirihPlaced = NiskalaProgress.daunSirihPlaced;
+        pinangPlaced = NiskalaProgress.pinangPlaced;
+        gambirPlaced = NiskalaProgress.gambirPlaced;
+        tutupPlaced = NiskalaProgress.tutupPlaced;
+
+        TepakSirihDragItem[] dragItems =
+            GetComponentsInChildren<TepakSirihDragItem>(true);
+
+        foreach (TepakSirihDragItem item in dragItems)
+        {
+            if (item == null)
+                continue;
+
+            bool wasPlaced = false;
+
+            switch (item.ItemID)
+            {
+                case "Daun_Sirih":
+                    wasPlaced = daunSirihPlaced;
+                    break;
+
+                case "Pinang":
+                    wasPlaced = pinangPlaced;
+                    break;
+
+                case "Gambir":
+                    wasPlaced = gambirPlaced;
+                    break;
+
+                case "Tepak_Sirih_Tutup":
+                    wasPlaced = tutupPlaced;
+                    break;
+            }
+
+            if (!wasPlaced)
+                continue;
+
+            foreach (TepakSirihDropZone zone in dropZones)
+            {
+                if (zone == null)
+                    continue;
+
+                if (zone.AcceptedItemID == item.ItemID)
+                {
+                    item.PlaceAt(zone.TargetRect);
+
+                    Debug.Log(
+                        item.ItemID +
+                        " berhasil dipulihkan ke posisi sebelumnya."
+                    );
+
+                    break;
+                }
+            }
+        }
+    }
+
+    // =========================================
+    // PENGATURAN INTERAKSI PUZZLE
+    // =========================================
 
     public void SetPuzzleInteractable(bool state)
     {
@@ -142,18 +211,22 @@ public class TepakSirihPuzzle : MonoBehaviour
         {
             case "Daun_Sirih":
                 daunSirihPlaced = true;
+                NiskalaProgress.daunSirihPlaced = true;
                 break;
 
             case "Pinang":
                 pinangPlaced = true;
+                NiskalaProgress.pinangPlaced = true;
                 break;
 
             case "Gambir":
                 gambirPlaced = true;
+                NiskalaProgress.gambirPlaced = true;
                 break;
 
             case "Tepak_Sirih_Tutup":
                 tutupPlaced = true;
+                NiskalaProgress.tutupPlaced = true;
                 break;
         }
     }

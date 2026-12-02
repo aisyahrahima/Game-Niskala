@@ -105,11 +105,26 @@ public class CursorManager : MonoBehaviour
 
         Transform current = hitObject.transform;
 
+        // Periksa apakah event Alat Makan atau Senjata sedang berlangsung.
+        string activeEvent = GameEvents.ActiveInteractionName;
+
+        bool doorHoverBlocked =
+            activeEvent == "Alat_Makan" ||
+            activeEvent == "Senjata";
+
         // Periksa objek teratas dan parent-nya.
         while (current != null)
         {
             if (!current.gameObject.activeInHierarchy)
                 return false;
+
+            // Selama event Alat Makan atau Senjata berlangsung,
+            // pintu tidak menggunakan Grab Cursor.
+            if (doorHoverBlocked &&
+                current.GetComponent<DoorSceneTransition>() != null)
+            {
+                return false;
+            }
 
             // Pengecualian objek yang harus menggunakan Pointer Cursor.
             if (ShouldKeepPointerCursor(current.name))

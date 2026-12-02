@@ -1859,7 +1859,7 @@ MonoBehaviour:
   namaRuanganPrefab: {fileID: 2096880990}
   namaRuanganText: {fileID: 2096880989}
   roomName: Ruang Makan
-  hoverConditionController: {fileID: 0}
+  hoverConditionController: {fileID: 1496887217}
 --- !u!1 &450375435
 GameObject:
   m_ObjectHideFlags: 0
@@ -2025,7 +2025,7 @@ MonoBehaviour:
   namaRuanganPrefab: {fileID: 491162095}
   namaRuanganText: {fileID: 491162094}
   roomName: Kamar Tidur
-  hoverConditionController: {fileID: 0}
+  hoverConditionController: {fileID: 1496887217}
 --- !u!1 &461844004
 GameObject:
   m_ObjectHideFlags: 0

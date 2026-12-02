@@ -65,8 +65,15 @@ public static class NiskalaProgress
 
     public static bool patungClickedOnce;
     public static bool kainClickedOnce;
+
     public static bool tepakSirihPuzzleCompleted;
     public static bool tepakSirihIntroShown;
+
+    // Status penempatan objek Puzzle Tepak Sirih
+    public static bool daunSirihPlaced;
+    public static bool pinangPlaced;
+    public static bool gambirPlaced;
+    public static bool tutupPlaced;
 
     // =========================================
     // FINAL LORE INTRO
@@ -138,6 +145,10 @@ public static class NiskalaProgress
         kainClickedOnce = false;
         tepakSirihPuzzleCompleted = false;
         tepakSirihIntroShown = false;
+        daunSirihPlaced = false;
+        pinangPlaced = false;
+        gambirPlaced = false;
+        tutupPlaced = false;
 
         // Reset alur investigasi dan LoreOrder.
         ArtifactLoreFlow.Clear();
