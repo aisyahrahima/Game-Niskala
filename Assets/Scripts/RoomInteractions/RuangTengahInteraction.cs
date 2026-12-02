@@ -93,7 +93,7 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker, IRoomN
             NiskalaProgress.patungClickedOnce = true;
 
             interactionBusy = true;
-            BeginInteraction();
+            BeginInteraction("Patung");
 
             SetArrowBack(false);
 
@@ -137,7 +137,7 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker, IRoomN
             NiskalaProgress.kainClickedOnce = true;
 
             interactionBusy = true;
-            BeginInteraction();
+            BeginInteraction("Kain");
 
             SetArrowBack(false);
 
@@ -494,6 +494,16 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker, IRoomN
 
         Debug.Log(
             "RuangTengahInteraction: Interaksi dimulai."
+        );
+    }
+
+    private void BeginInteraction(string interactionName)
+    {
+        GameEvents.RaiseInteractionStarted(interactionName);
+
+        Debug.Log(
+            "RuangTengahInteraction: Interaksi dimulai - " +
+            interactionName
         );
     }
 

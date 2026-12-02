@@ -602,7 +602,7 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
             NiskalaProgress.senjataClickedOnce = true;
 
             interactionBusy = true;
-            BeginInteraction();
+            BeginInteraction("Senjata");
 
             SetArrowBack(false);
 
@@ -745,6 +745,11 @@ public class RuangTamuInteraction : MonoBehaviour, IInteractionBlocker
     private void BeginInteraction()
     {
         GameEvents.RaiseInteractionStarted();
+    }
+
+    private void BeginInteraction(string interactionName)
+    {
+        GameEvents.RaiseInteractionStarted(interactionName);
     }
 
     private void EndInteraction()

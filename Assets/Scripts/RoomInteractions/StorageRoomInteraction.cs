@@ -112,7 +112,7 @@ public class StorageRoomInteraction : MonoBehaviour, IInteractionBlocker, IRoomN
 
         interactionEventActive = true;
 
-        GameEvents.RaiseInteractionStarted();
+        GameEvents.RaiseInteractionStarted(interactionName);
 
         Debug.Log(
             "StorageRoomInteraction: Interaksi dimulai - " +

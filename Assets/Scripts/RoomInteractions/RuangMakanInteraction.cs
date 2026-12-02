@@ -88,7 +88,7 @@ public class RuangMakanInteraction : MonoBehaviour, IInteractionBlocker, IRoomNa
 
             interactionBusy = true;
 
-            BeginInteraction();
+            BeginInteraction("Alat_Makan");
 
             SetArrowBack(false);
 
@@ -405,6 +405,10 @@ public class RuangMakanInteraction : MonoBehaviour, IInteractionBlocker, IRoomNa
     private void BeginInteraction()
     {
         GameEvents.RaiseInteractionStarted();
+    }
+    private void BeginInteraction(string interactionName)
+    {
+        GameEvents.RaiseInteractionStarted(interactionName);
     }
 
     private void EndInteraction()

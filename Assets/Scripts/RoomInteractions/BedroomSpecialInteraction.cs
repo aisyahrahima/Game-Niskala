@@ -363,7 +363,7 @@ public class BedroomSpecialInteractions : MonoBehaviour, IInteractionBlocker
 
         scarfSequenceActive = true;
 
-        BeginSpecialInteraction();
+        BeginSpecialInteraction("Selendang");
 
         // Sembunyikan ArrowBack selama event.
         SetArrowBack(false);
@@ -503,6 +503,20 @@ public class BedroomSpecialInteractions : MonoBehaviour, IInteractionBlocker
         GameEvents.RaiseInteractionStarted();
 
         Debug.Log("BedroomSpecialInteractions: Interaksi dimulai.");
+    }
+
+    private void BeginSpecialInteraction(string interactionName)
+    {
+        if (interactionBusy)
+            return;
+
+        interactionBusy = true;
+        GameEvents.RaiseInteractionStarted(interactionName);
+
+        Debug.Log(
+            "BedroomSpecialInteractions: Interaksi dimulai - " +
+            interactionName
+        );
     }
 
     private void EndSpecialInteraction()

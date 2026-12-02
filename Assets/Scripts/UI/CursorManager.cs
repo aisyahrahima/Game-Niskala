@@ -111,6 +111,12 @@ public class CursorManager : MonoBehaviour
             if (!current.gameObject.activeInHierarchy)
                 return false;
 
+            // Pengecualian objek yang harus menggunakan Pointer Cursor.
+            if (ShouldKeepPointerCursor(current.name))
+            {
+                return false;
+            }
+
             // Button dan komponen Selectable lainnya.
             Selectable selectable =
                 current.GetComponent<Selectable>();
@@ -143,6 +149,198 @@ public class CursorManager : MonoBehaviour
         }
 
         // Objek teratas bukan objek interaktif.
+        return false;
+    }
+
+    private bool ShouldKeepPointerCursor(string objectName)
+    {
+        // =========================================
+        // INVENTORY SAAT ZOOM ATAU INTERAKSI AKTIF
+        // =========================================
+
+        if (IsInventoryArtifactIcon(objectName) &&
+            (IsAnyObjectZoomActive() ||
+             IsAnyRoomInteractionActive()))
+        {
+            return true;
+        }
+
+        // =========================================
+        // SPOT PERSEMBUNYIAN
+        // =========================================
+
+        if (!NiskalaProgress.chaseStarted &&
+            (objectName == "Spot_Lemari" ||
+             objectName == "Spot_Kasur"))
+        {
+            return true;
+        }
+
+        // =========================================
+        // LEMARI SETELAH CATATAN DIAMBIL
+        // =========================================
+
+        if (objectName == "Lemari_Opened" &&
+            NiskalaProgress.catatanCikSimaCollected)
+        {
+            return true;
+        }
+
+        // =========================================
+        // OBJEK YANG SUDAH PERNAH DIKLIK
+        // =========================================
+
+        if (objectName == "Senjata" &&
+            NiskalaProgress.senjataClickedOnce)
+        {
+            return true;
+        }
+
+        if (objectName == "Selendang" &&
+            NiskalaProgress.scarfAlreadyClicked)
+        {
+            return true;
+        }
+
+        if (objectName == "Alat_Makan" &&
+            NiskalaProgress.alatMakanClickedOnce)
+        {
+            return true;
+        }
+
+        if (objectName == "Patung" &&
+            NiskalaProgress.patungClickedOnce)
+        {
+            return true;
+        }
+
+        if (objectName == "Kain" &&
+            NiskalaProgress.kainClickedOnce)
+        {
+            return true;
+        }
+
+        // Gentong tidak menggunakan Grab setelah klik keempat.
+        if (objectName == "Gentong" &&
+            NiskalaProgress.gentongClickCount >= 4)
+        {
+            return true;
+        }
+
+        // =========================================
+        // OBJEK LAIN SELAMA EVENT BERLANGSUNG
+        // =========================================
+
+        string activeEvent = GameEvents.ActiveInteractionName;
+
+        // Event Senjata.
+        if (activeEvent == "Senjata" &&
+            (objectName == "Lukisan" ||
+             objectName == "Sisir" ||
+             objectName == "Kotak_Perhiasan"))
+        {
+            return true;
+        }
+
+        // Event Selendang.
+        if (activeEvent == "Selendang" &&
+            (objectName == "Cermin" ||
+             objectName == "Cermin_Broken" ||
+             objectName == "Lemari_Closed" ||
+             objectName == "Lemari_Opened"))
+        {
+            return true;
+        }
+
+        // Event Alat Makan.
+        if (activeEvent == "Alat_Makan" &&
+            (objectName == "Gelas" ||
+             objectName == "Tempayan"))
+        {
+            return true;
+        }
+
+        // Event Patung.
+        if (activeEvent == "Patung" &&
+            (objectName == "Kain" ||
+             objectName == "Tepak_Sirih"))
+        {
+            return true;
+        }
+
+        // Event Kain.
+        if (activeEvent == "Kain" &&
+            (objectName == "Patung" ||
+             objectName == "Tepak_Sirih"))
+        {
+            return true;
+        }
+
+        // Event Gentong.
+        if (activeEvent == "Gentong" &&
+            (objectName == "Catatan" ||
+             objectName == "Bakul"))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    // =========================================
+    // PEMERIKSAAN IKON INVENTORY ARTEFAK
+    // =========================================
+
+    private bool IsInventoryArtifactIcon(string objectName)
+    {
+        return objectName == "Tepak_Sirih_Inventory" ||
+               objectName == "Bakul_Inventory" ||
+               objectName == "Catatan_CikSima_Inventory";
+    }
+
+    // =========================================
+    // PEMERIKSAAN ZOOM OBJEK AKTIF
+    // =========================================
+
+    private bool IsAnyObjectZoomActive()
+    {
+        GameObject[] activeObjects =
+            FindObjectsByType<GameObject>(FindObjectsSortMode.None);
+
+        foreach (GameObject obj in activeObjects)
+        {
+            if (obj == null || !obj.activeInHierarchy)
+                continue;
+
+            if (obj.name.IndexOf(
+                "Zoom",
+                System.StringComparison.OrdinalIgnoreCase
+            ) >= 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // =========================================
+    // PEMERIKSAAN INTERAKSI RUANGAN AKTIF
+    // =========================================
+
+    private bool IsAnyRoomInteractionActive()
+    {
+        RoomController[] roomControllers =
+            FindObjectsByType<RoomController>(FindObjectsSortMode.None);
+
+        foreach (RoomController controller in roomControllers)
+        {
+            if (controller != null && controller.IsBusy)
+            {
+                return true;
+            }
+        }
+
         return false;
     }
 
