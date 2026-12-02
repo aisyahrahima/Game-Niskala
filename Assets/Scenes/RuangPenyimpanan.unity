@@ -1184,6 +1184,22 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 21149256440255854, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
   m_PrefabInstance: {fileID: 5478909036920598983}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &605040812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605040811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 831f1c2f168bac840bf36b8d289360e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomNameHover
+  namaRuanganPrefab: {fileID: 1589499830}
+  namaRuanganText: {fileID: 1589499829}
+  roomName: Ruang Makan
+  hoverConditionController: {fileID: 1446477381}
 --- !u!1001 &687223899
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3708,6 +3724,124 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1589499827
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2028413676}
+    m_Modifications:
+    - target: {fileID: 1009081421101851222, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -853
+      objectReference: {fileID: 0}
+    - target: {fileID: 1009081421101851222, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -210
+      objectReference: {fileID: 0}
+    - target: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_text
+      value: Ruang Makan
+      objectReference: {fileID: 0}
+    - target: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.7294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.83921576
+      objectReference: {fileID: 0}
+    - target: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.89019614
+      objectReference: {fileID: 0}
+    - target: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4290434787
+      objectReference: {fileID: 0}
+    - target: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6451973328879777423, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_Name
+      value: NamaRuangan
+      objectReference: {fileID: 0}
+    - target: {fileID: 6451973328879777423, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6596848406505019589, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_Name
+      value: RuangMakan
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 48.260803
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -128.93906
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+--- !u!4 &1589499828 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8447563956776033167, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+  m_PrefabInstance: {fileID: 1589499827}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1589499829 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5696036710897833948, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+  m_PrefabInstance: {fileID: 1589499827}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &1589499830 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6451973328879777423, guid: bc06c6902c0c2ec408808ebb94eddd9f, type: 3}
+  m_PrefabInstance: {fileID: 1589499827}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1591454338
 GameObject:
   m_ObjectHideFlags: 0
@@ -4830,6 +4964,7 @@ RectTransform:
   - {fileID: 1185638125}
   - {fileID: 135907439}
   - {fileID: 1820090835}
+  - {fileID: 1589499828}
   - {fileID: 335394117}
   - {fileID: 1397659381}
   m_Father: {fileID: 0}
@@ -5409,7 +5544,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 21149256440255854, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 605040812}
   m_SourcePrefab: {fileID: 100100000, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
 --- !u!114 &5478909036920598984 stripped
 MonoBehaviour:
