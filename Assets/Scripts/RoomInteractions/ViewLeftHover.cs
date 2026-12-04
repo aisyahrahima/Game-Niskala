@@ -1,18 +1,46 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
-public class ViewLeftHover : MonoBehaviour, IPointerEnterHandler
+public class ViewLeftHover : MonoBehaviour
 {
     [SerializeField] private RoomViewController roomViewController;
 
-    public void OnPointerEnter(PointerEventData eventData)
+    private RectTransform rectTransform;
+    private Canvas parentCanvas;
+
+    private void Awake()
     {
-        if (roomViewController == null)
+        rectTransform = GetComponent<RectTransform>();
+        parentCanvas = GetComponentInParent<Canvas>();
+    }
+
+    private void Update()
+    {
+        if (roomViewController == null || rectTransform == null)
+            return;
+
+        if (Mouse.current == null)
             return;
 
         if (!roomViewController.CanChangeView())
             return;
 
-        roomViewController.MoveToLeftView();
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+
+        Camera uiCamera = null;
+
+        if (parentCanvas != null &&
+            parentCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            uiCamera = parentCanvas.worldCamera;
+        }
+
+        if (RectTransformUtility.RectangleContainsScreenPoint(
+            rectTransform,
+            mousePosition,
+            uiCamera))
+        {
+            roomViewController.MoveToLeftView();
+        }
     }
 }
