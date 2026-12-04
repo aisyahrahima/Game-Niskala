@@ -7516,6 +7516,8 @@ MonoBehaviour:
   - {fileID: 2085651670}
   gameplayCanvasGroup: {fileID: 1463051932}
   inventoryCanvasGroup: {fileID: 1805288153}
+  viewLeftButtonCanvasGroup: {fileID: 1694890738}
+  viewRightButtonCanvasGroup: {fileID: 703083228}
   mayangFinalRoot: {fileID: 532988711}
   mayangDiam: {fileID: 532988715}
   mayangBicara: {fileID: 532988714}

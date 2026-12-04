@@ -25,6 +25,10 @@ public class FullLoreReturnController : MonoBehaviour
     [SerializeField] private CanvasGroup gameplayCanvasGroup;
     [SerializeField] private CanvasGroup inventoryCanvasGroup;
 
+    [Header("Penguncian View Buttons")]
+    [SerializeField] private CanvasGroup viewLeftButtonCanvasGroup;
+    [SerializeField] private CanvasGroup viewRightButtonCanvasGroup;
+
     // =========================================
     // FINAL ENDING - MAYANG
     // =========================================
@@ -49,6 +53,7 @@ public class FullLoreReturnController : MonoBehaviour
     private DialogueSystem dialogueSystem;
     private bool introRunning;
     private bool endingSequenceRunning;
+    private bool mengertiProcessing;
 
     private void Awake()
     {
@@ -613,18 +618,52 @@ public class FullLoreReturnController : MonoBehaviour
             inventoryCanvasGroup.interactable = !locked;
             inventoryCanvasGroup.blocksRaycasts = !locked;
         }
+
+        // Kunci atau buka ViewLeftButton.
+        if (viewLeftButtonCanvasGroup != null)
+        {
+            viewLeftButtonCanvasGroup.interactable = !locked;
+        }
+
+        // Kunci atau buka ViewRightButton.
+        if (viewRightButtonCanvasGroup != null)
+        {
+            viewRightButtonCanvasGroup.interactable = !locked;
+        }
     }
 
     private void OnButtonMengerti()
     {
+        if (mengertiProcessing)
+            return;
+
+        StartCoroutine(BeginChaseAfterMengerti());
+    }
+
+    private IEnumerator BeginChaseAfterMengerti()
+    {
+        mengertiProcessing = true;
+
         // 1. Tutup pop-up Petunjuk.
         if (petunjuk != null)
             petunjuk.SetActive(false);
 
-        // 2. Buka kembali gameplay.
+        // 2. Tetap kunci gameplay selama dialog Arka.
+        SetGameplayLocked(true);
+
+        if (arrowBack != null)
+            arrowBack.SetActive(false);
+
+        // 3. Tampilkan dialog Arka setiap kali tombol Mengerti diklik.
+        yield return StartDialogue(
+            "Arka",
+            "Mungkin aku bisa bersembunyi di lemari atau bawah kasur..."
+        );
+
+        // 4. Dialog selesai. Buka kembali gameplay.
         SetGameplayLocked(false);
 
-        // 3. Tampilkan ArrowBack hanya jika ada ruangan sebelumnya.
+        // 5. Tampilkan ArrowBack hanya jika ada ruangan sebelumnya.
         if (arrowBack != null)
         {
             string currentScene =
@@ -633,13 +672,14 @@ public class FullLoreReturnController : MonoBehaviour
             arrowBack.SetActive(currentScene != "RuangTamu");
         }
 
-        // 4. Simpan scene sebagai checkpoint.
+        // 6. Simpan scene sebagai checkpoint.
         NiskalaProgress.chaseCheckpointScene =
             SceneManager.GetActiveScene().name;
 
+        // 7. Aktifkan status pengejaran.
         NiskalaProgress.chaseStarted = true;
 
-        // 5. Mulai pengejaran Mayang.
+        // 8. Mulai pengejaran Mayang.
         if (MayangChaseManager.Instance != null)
         {
             MayangChaseManager.Instance.StartChase();
@@ -652,6 +692,7 @@ public class FullLoreReturnController : MonoBehaviour
         }
 
         introRunning = false;
+        mengertiProcessing = false;
 
         Debug.Log(
             "Pengejaran dimulai dari checkpoint: " +

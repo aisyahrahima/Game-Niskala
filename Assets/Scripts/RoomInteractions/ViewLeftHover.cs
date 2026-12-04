@@ -7,11 +7,13 @@ public class ViewLeftHover : MonoBehaviour
 
     private RectTransform rectTransform;
     private Canvas parentCanvas;
+    private CanvasGroup canvasGroup;
 
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         parentCanvas = GetComponentInParent<Canvas>();
+        canvasGroup = GetComponent<CanvasGroup>();
     }
 
     private void Update()
@@ -20,6 +22,10 @@ public class ViewLeftHover : MonoBehaviour
             return;
 
         if (Mouse.current == null)
+            return;
+
+        // Jangan deteksi hover jika tombol sedang dikunci.
+        if (canvasGroup != null && !canvasGroup.interactable)
             return;
 
         if (!roomViewController.CanChangeView())

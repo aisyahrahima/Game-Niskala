@@ -2917,8 +2917,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -506.31833, y: -280.13025}
-  m_SizeDelta: {x: 431.4057, y: 390.1552}
+  m_AnchoredPosition: {x: -516.83813, y: -273.8183}
+  m_SizeDelta: {x: 536.6042, y: 440.6504}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1240610256
 MonoBehaviour:
@@ -4931,6 +4931,8 @@ MonoBehaviour:
   - {fileID: 128499974}
   gameplayCanvasGroup: {fileID: 1449467941}
   inventoryCanvasGroup: {fileID: 5478909036920598988}
+  viewLeftButtonCanvasGroup: {fileID: 0}
+  viewRightButtonCanvasGroup: {fileID: 0}
   mayangFinalRoot: {fileID: 1185638131}
   mayangDiam: {fileID: 1185638129}
   mayangBicara: {fileID: 1185638130}

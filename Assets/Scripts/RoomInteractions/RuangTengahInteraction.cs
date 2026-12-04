@@ -249,7 +249,7 @@ public class RuangTengahInteraction : MonoBehaviour, IInteractionBlocker, IRoomN
 
         yield return StartDialogue(
             "Tepak Sirih?",
-            "Seharusnya aku bisa menyusunnya"
+            "Seharusnya aku bisa menyusunnya ke dalam kotak ini..."
         );
 
         // Dialog sudah selesai.
