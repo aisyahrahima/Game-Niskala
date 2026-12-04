@@ -105,6 +105,20 @@ public class CursorManager : MonoBehaviour
 
         Transform current = hitObject.transform;
 
+        // =========================================
+        // SPOT PERSEMBUNYIAN
+        // =========================================
+
+        // Jika kursor berada di Spot_Kasur atau Spot_Lemari,
+        // periksa apakah interaksi sedang diperbolehkan.
+        MayangHideSpot hideSpot =
+            hitObject.GetComponentInParent<MayangHideSpot>();
+
+        if (hideSpot != null && !hideSpot.CanInteractNow())
+        {
+            return false;
+        }
+
         // Periksa apakah event Alat Makan atau Senjata sedang berlangsung.
         string activeEvent = GameEvents.ActiveInteractionName;
 

@@ -21,6 +21,54 @@ public class MayangHideSpot : MonoBehaviour
 
     public bool IsHiding => isHiding;
 
+    public bool CanInteractNow()
+    {
+        // Blokir jika dialog sedang berlangsung.
+        if (DialogueSystem.Instance != null &&
+            DialogueSystem.Instance.IsDialogueActive)
+        {
+            return false;
+        }
+
+        // Blokir jika event interaksi bernama sedang berlangsung.
+        if (!string.IsNullOrEmpty(GameEvents.ActiveInteractionName))
+        {
+            return false;
+        }
+
+        // Blokir jika RoomController sedang menjalankan interaksi.
+        RoomController[] roomControllers =
+            FindObjectsByType<RoomController>(
+                FindObjectsSortMode.None
+            );
+
+        foreach (RoomController controller in roomControllers)
+        {
+            if (controller != null && controller.IsBusy)
+                return false;
+        }
+
+        // Blokir jika ada interaksi ruangan lain yang masih aktif.
+        MonoBehaviour[] activeScripts =
+            FindObjectsByType<MonoBehaviour>(
+                FindObjectsSortMode.None
+            );
+
+        foreach (MonoBehaviour script in activeScripts)
+        {
+            if (script == null || script == this)
+                continue;
+
+            if (script is IInteractionBlocker blocker &&
+                blocker.IsInteractionBlocked())
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private void Update()
     {
         if (!isHiding || MayangChaseManager.Instance == null)
@@ -42,6 +90,14 @@ public class MayangHideSpot : MonoBehaviour
 
     public void EnterHideSpot()
     {
+        if (!CanInteractNow())
+        {
+            Debug.Log(
+                "Tempat persembunyian tidak dapat digunakan karena interaksi lain sedang berlangsung."
+            );
+            return;
+        }
+
         if (isHiding)
             return;
 
