@@ -392,6 +392,10 @@ PrefabInstance:
       propertyPath: m_fontColor.r
       value: 0.89411765
       objectReference: {fileID: 0}
+    - target: {fileID: 2237680080228532817, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4290500580
+      objectReference: {fileID: 0}
     - target: {fileID: 2546366843063569185, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -734,8 +738,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -69, y: 0}
-  m_SizeDelta: {x: 1600.74, y: 900.417}
+  m_AnchoredPosition: {x: -59, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &213651090
 MonoBehaviour:
@@ -2286,8 +2290,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -69, y: 0}
-  m_SizeDelta: {x: 1600.74, y: 900.417}
+  m_AnchoredPosition: {x: -59, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &799713333
 MonoBehaviour:

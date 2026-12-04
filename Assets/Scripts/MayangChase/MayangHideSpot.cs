@@ -42,21 +42,24 @@ public class MayangHideSpot : MonoBehaviour
 
     public void EnterHideSpot()
     {
-        if (isHiding || MayangChaseManager.Instance == null)
+        if (isHiding)
             return;
 
-        if (!MayangChaseManager.Instance.IsChaseRunning)
-            return;
+        MayangChaseManager manager = MayangChaseManager.Instance;
 
         isHiding = true;
 
-        MayangChaseManager.Instance.SetPlayerHiding(true);
+        // Beri tahu MayangChaseManager hanya jika pengejaran aktif.
+        if (manager != null && manager.IsChaseRunning)
+        {
+            manager.SetPlayerHiding(true);
+        }
 
-        // Tampilan aman selalu aktif.
+        // Aktifkan tampilan aman.
         if (safeView != null)
             safeView.SetActive(true);
 
-        // Awalnya tampilan bahaya disembunyikan.
+        // Tampilan bahaya selalu nonaktif saat pertama masuk.
         if (dangerView != null)
             dangerView.SetActive(false);
 
@@ -65,11 +68,18 @@ public class MayangHideSpot : MonoBehaviour
 
         currentDangerState = false;
 
-        Debug.Log("Arka mulai bersembunyi.");
+        Debug.Log(
+            manager != null && manager.IsChaseRunning
+                ? "Arka mulai bersembunyi saat pengejaran."
+                : "Arka mencoba tempat persembunyian sebelum pengejaran."
+        );
 
-        // Periksa apakah peringatan atau zona bahaya
-        // sudah berlangsung ketika pemain masuk POV.
-        if (ShouldShowDangerView())
+        // Jika pengejaran sudah aktif dan pemain masuk
+        // ketika peringatan atau bahaya berlangsung,
+        // periksa kembali tampilan yang harus muncul.
+        if (manager != null &&
+            manager.IsChaseRunning &&
+            ShouldShowDangerView())
         {
             currentDangerState = true;
 
@@ -85,9 +95,12 @@ public class MayangHideSpot : MonoBehaviour
 
         isHiding = false;
 
-        if (MayangChaseManager.Instance != null)
+        MayangChaseManager manager = MayangChaseManager.Instance;
+
+        // Perbarui status persembunyian hanya jika pengejaran aktif.
+        if (manager != null && manager.IsChaseRunning)
         {
-            MayangChaseManager.Instance.SetPlayerHiding(false);
+            manager.SetPlayerHiding(false);
         }
 
         currentDangerState = false;

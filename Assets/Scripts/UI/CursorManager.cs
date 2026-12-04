@@ -181,17 +181,6 @@ public class CursorManager : MonoBehaviour
         }
 
         // =========================================
-        // SPOT PERSEMBUNYIAN
-        // =========================================
-
-        if (!NiskalaProgress.chaseStarted &&
-            (objectName == "Spot_Lemari" ||
-             objectName == "Spot_Kasur"))
-        {
-            return true;
-        }
-
-        // =========================================
         // LEMARI SETELAH CATATAN DIAMBIL
         // =========================================
 
