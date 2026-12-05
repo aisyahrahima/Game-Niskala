@@ -32,6 +32,10 @@ public class MayangCaptureJumpscare : MonoBehaviour
     [SerializeField] private CanvasGroup inventoryCanvasGroup;
     [SerializeField] private GameObject arrowBack;
 
+    [Header("Penguncian View Buttons")]
+    [SerializeField] private CanvasGroup viewLeftButtonCanvasGroup;
+    [SerializeField] private CanvasGroup viewRightButtonCanvasGroup;
+
     private MayangChaseManager chaseManager;
     private Coroutine jumpscareCoroutine;
     private Vector2 ancangHomePosition;
@@ -349,6 +353,22 @@ public class MayangCaptureJumpscare : MonoBehaviour
             inventoryCanvasGroup.blocksRaycasts = false;
         }
 
-        Debug.Log("Seluruh interaksi gameplay dikunci selama jumpscare.");
+        // Kunci ViewLeftButton.
+        if (viewLeftButtonCanvasGroup != null)
+        {
+            viewLeftButtonCanvasGroup.interactable = false;
+            viewLeftButtonCanvasGroup.blocksRaycasts = false;
+        }
+
+        // Kunci ViewRightButton.
+        if (viewRightButtonCanvasGroup != null)
+        {
+            viewRightButtonCanvasGroup.interactable = false;
+            viewRightButtonCanvasGroup.blocksRaycasts = false;
+        }
+
+        Debug.Log(
+            "Interaksi gameplay, inventory, dan View Buttons dikunci selama jumpscare."
+        );
     }
 }

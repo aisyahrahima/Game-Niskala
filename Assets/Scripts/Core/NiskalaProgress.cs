@@ -98,6 +98,12 @@ public static class NiskalaProgress
     public static bool chaseStarted;
 
     // =========================================
+    // PENGUNCIAN TRANSISI LOREORDER
+    // =========================================
+
+    public static bool loreOrderTransitionLocked;
+
+    // =========================================
     // RESET SELURUH PROGRES
     // =========================================
 
@@ -163,5 +169,7 @@ public static class NiskalaProgress
         chaseCheckpointScene = "";
         pendingChaseRetryIntro = false;
         chaseStarted = false;
+
+        loreOrderTransitionLocked = false;
     }
 }

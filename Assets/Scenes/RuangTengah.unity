@@ -1683,6 +1683,14 @@ PrefabInstance:
       propertyPath: tertangkapFadeDuration
       value: 0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 7671037687464523138, guid: 1c6f94069eacbc3458041312cb7f2a9a, type: 3}
+      propertyPath: viewLeftButtonCanvasGroup
+      value: 
+      objectReference: {fileID: 344706100}
+    - target: {fileID: 7671037687464523138, guid: 1c6f94069eacbc3458041312cb7f2a9a, type: 3}
+      propertyPath: viewRightButtonCanvasGroup
+      value: 
+      objectReference: {fileID: 1641072351}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

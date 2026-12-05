@@ -98,6 +98,23 @@ public class CursorManager : MonoBehaviour
         if (hitObject == null)
             return false;
 
+        // Selama transisi LoreOrder, hanya MenuButton
+        // yang boleh menggunakan Grab Cursor.
+        if (NiskalaProgress.loreOrderTransitionLocked)
+        {
+            Transform loreCurrent = hitObject.transform;
+
+            while (loreCurrent != null)
+            {
+                if (loreCurrent.name == "MenuButton")
+                    return true;
+
+                loreCurrent = loreCurrent.parent;
+            }
+
+            return false;
+        }
+
         // Pengecualian khusus Dialogue Next Button.
         // Cursor tetap Pointer saat menyorot tombol dialog.
         if (hitObject.name == "DialogueNextButton")

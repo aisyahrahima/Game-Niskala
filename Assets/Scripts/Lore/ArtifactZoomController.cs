@@ -637,8 +637,11 @@ public class ArtifactZoomController : MonoBehaviour
         }
 
         Debug.Log(
-            "Dialog pengantar LoreOrder selesai. Berpindah scene."
+           "Dialog pengantar LoreOrder selesai. Berpindah scene."
         );
+
+        // Kunci interaksi dan cursor selama transisi ke dialog pembuka LoreOrder.
+        NiskalaProgress.loreOrderTransitionLocked = true;
 
         // Bersihkan penanda agar dialog tidak terulang.
         LoreOrderFlow.pendingLoreOrderIntro = false;

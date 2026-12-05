@@ -59,6 +59,9 @@ public class LoreOrderPuzzleController : MonoBehaviour
             "Sepertinya aku perlu menyusun semua petunjuk ini untuk memahami apa yang sebenarnya terjadi."
         };
 
+        // Dialog pembuka akan dimulai, sehingga penguncian transisi dilepas.
+        NiskalaProgress.loreOrderTransitionLocked = false;
+
         bool started = dialogueSystem.StartDialogue(
             "Arka",
             lines
