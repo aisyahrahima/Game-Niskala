@@ -3492,6 +3492,7 @@ MonoBehaviour:
   warningStartTime: 7
   dangerCanvasGroup: {fileID: 1365707315}
   fadeDuration: 0.25
+  preChaseInteractionBlocker: {fileID: 1135081469}
 --- !u!114 &921451150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4163,6 +4164,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &1135081469 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2489741263762708490, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+  m_PrefabInstance: {fileID: 1805288152}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1146207745
 GameObject:
   m_ObjectHideFlags: 0
@@ -6658,6 +6664,14 @@ PrefabInstance:
     - target: {fileID: 6943528031358677990, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0.0037841797
+      objectReference: {fileID: 0}
+    - target: {fileID: 7358960618549988101, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0025024414
+      objectReference: {fileID: 0}
+    - target: {fileID: 7358960618549988101, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.0025024414
       objectReference: {fileID: 0}
     - target: {fileID: 7799926945770890981, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
       propertyPath: m_IsActive

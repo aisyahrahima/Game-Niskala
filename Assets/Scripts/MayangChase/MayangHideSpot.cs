@@ -15,11 +15,36 @@ public class MayangHideSpot : MonoBehaviour
     [SerializeField] private CanvasGroup dangerCanvasGroup;
     [SerializeField] private float fadeDuration = 0.5f;
 
+    [Header("Pre-Chase Interaction Blocker")]
+    [SerializeField] private GameObject preChaseInteractionBlocker;
+
     private bool isHiding;
     private bool currentDangerState;
     private Coroutine transitionCoroutine;
 
     public bool IsHiding => isHiding;
+
+    public static bool IsPreChaseHideViewActive()
+    {
+        // Kondisi ini hanya berlaku sebelum pengejaran.
+        if (NiskalaProgress.chaseStarted)
+            return false;
+
+        MayangHideSpot[] hideSpots =
+            FindObjectsByType<MayangHideSpot>(
+                FindObjectsSortMode.None
+            );
+
+        foreach (MayangHideSpot spot in hideSpots)
+        {
+            if (spot == null || !spot.isHiding)
+                continue;
+
+            return true;
+        }
+
+        return false;
+    }
 
     public bool CanInteractNow()
     {
@@ -105,6 +130,12 @@ public class MayangHideSpot : MonoBehaviour
 
         isHiding = true;
 
+        if (!NiskalaProgress.chaseStarted &&
+            preChaseInteractionBlocker != null)
+        {
+            preChaseInteractionBlocker.SetActive(true);
+        }
+
         // Beri tahu MayangChaseManager hanya jika pengejaran aktif.
         if (manager != null && manager.IsChaseRunning)
         {
@@ -150,6 +181,11 @@ public class MayangHideSpot : MonoBehaviour
             return;
 
         isHiding = false;
+
+        if (preChaseInteractionBlocker != null)
+        {
+            preChaseInteractionBlocker.SetActive(false);
+        }
 
         MayangChaseManager manager = MayangChaseManager.Instance;
 

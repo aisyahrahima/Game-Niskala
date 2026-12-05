@@ -184,6 +184,17 @@ public class CursorManager : MonoBehaviour
     private bool ShouldKeepPointerCursor(string objectName)
     {
         // =========================================
+        // INVENTORY SAAT ARKA BERSEMBUNYI
+        // SEBELUM PENGEJARAN
+        // =========================================
+
+        if (MayangHideSpot.IsPreChaseHideViewActive() &&
+            IsInventoryArtifactIcon(objectName))
+        {
+            return true;
+        }
+
+        // =========================================
         // INVENTORY SAAT ZOOM ATAU INTERAKSI AKTIF
         // =========================================
 

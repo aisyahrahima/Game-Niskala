@@ -2343,6 +2343,11 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1 &800341583 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2489741263762708490, guid: a03069045f4b5194ab1f316de74799c1, type: 3}
+  m_PrefabInstance: {fileID: 188562431}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &800801345
 GameObject:
   m_ObjectHideFlags: 0
@@ -3943,6 +3948,7 @@ MonoBehaviour:
   warningStartTime: 7
   dangerCanvasGroup: {fileID: 799713335}
   fadeDuration: 0.25
+  preChaseInteractionBlocker: {fileID: 800341583}
 --- !u!114 &1658130595
 MonoBehaviour:
   m_ObjectHideFlags: 0
